@@ -17,7 +17,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: rgb(125, 148, 148) url("background.png") center / cover no-repeat;
+    background: rgb(125, 148, 148) url("/background.png") center / cover no-repeat;
 }
 
 h1,
