@@ -1,27 +1,18 @@
-import js from "@eslint/js"
-import globals from "globals"
-import tseslint from "typescript-eslint"
-import { defineConfig } from "eslint/config"
-import stylistic from '@stylistic/eslint-plugin'
+import js from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
+  globalIgnores(["dist"]),
+  js.configs.recommended,
+  tseslint.configs.recommended,
   {
-	files: ["**/*.{js,mjs,cjs,ts,mts,cts}"], 
-	plugins: {
-		js,
-		'@stylistic': stylistic,
-	},
-	extends: ["js/recommended"],
-	languageOptions: { globals: globals.browser }
-	},
-  	tseslint.configs.recommended,
-	stylistic.configs.recommended,
-  {
-		rules: {
-			eqeqeq: "off",
-			"no-unused-vars": "error",
-			"prefer-const": ["error", { ignoreReadBeforeAssign: true }],
-      "quotes": ["error", "backtick"],
-		},
-	},
+    files: ["src/**/*.ts"],
+    languageOptions: { globals: globals.browser },
+    rules: {
+      eqeqeq: "error",
+      "prefer-const": "error",
+    },
+  },
 ]);
