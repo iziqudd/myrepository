@@ -1,5 +1,6 @@
 const form = document.getElementById("login-form");
 const message = document.getElementById("message");
+const userLabel = document.getElementById("user");
 const button = form.querySelector("button");
 
 const VALID_LOGIN = "admin";
@@ -88,6 +89,7 @@ form.addEventListener("submit", (event) => {
             }
             showMessage("Вход выполнен. Добро пожаловать!", true);
             startFalling();
+            userLabel.textContent = "Вы вошли как " + login;
         } else {
             markInvalid(form.login, form.pass);
             showMessage("Неверный логин или пароль.", false);
