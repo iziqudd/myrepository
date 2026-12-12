@@ -1,261 +1,269 @@
 :root {
-    --dark: rgb(46, 43, 43);
-    --error: #b3261e;
+  --dark: rgb(46, 43, 43);
+  --error: #b3261e;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
 body {
-    height: 100%;
-    margin: 0;
+  height: 100%;
+  margin: 0;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: rgb(125, 148, 148) url("/background.png") center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgb(125, 148, 148) url("/background.png") center / cover no-repeat;
 }
 
 h1,
 p {
-    margin: 0;
+  margin: 0;
 }
 
 /* Скрыто визуально, но читается скринридером */
 .hidden {
-    position: absolute;
-    left: -9999px;
+  position: absolute;
+  left: -9999px;
 }
 
 :focus-visible {
-    outline: 3px solid var(--dark);
-    outline-offset: 2px;
+  outline: 3px solid var(--dark);
+  outline-offset: 2px;
 }
 
 /* Шапка  */
 .header {
-    width: 100%;
-    font-size: 130%;
-    padding: 12px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    color: var(--dark);
-    background-color: rgba(255, 255, 255, 0.95);
-    border-bottom: 2px solid var(--dark);
+  width: 100%;
+  font-size: 130%;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  color: var(--dark);
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid var(--dark);
 }
 
 .brand {
-    font-size: 24px;
-    font-weight: bold;
-    text-transform: uppercase;
-    color: grey;
-    text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: grey;
+  text-decoration: none;
 }
 
 .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
- 
+
 .menu a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
 }
 
 .menu a:hover,
 .menu a[aria-current="page"] {
-    border-bottom-color: var(--dark);
+  border-bottom-color: var(--dark);
 }
 
 .menu a[aria-current="page"] {
-    font-weight: bold;
+  font-weight: bold;
 }
-
-
 
 /* Основная часть */
 .main {
-    flex: 1;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card {
-    width: 26%;
-    min-width: 260px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    color: var(--dark);
-    background-color: rgba(255, 255, 255, 0.95);
-    border: 2px solid;
-    border-radius: 8px;
+  width: 26%;
+  min-width: 260px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--dark);
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid;
+  border-radius: 8px;
 }
 
 .logo {
-    text-align: center;
-    text-transform: uppercase;
-    font-size: 40px;
-    color: grey;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 40px;
+  color: grey;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* Поля */
 input:not([type="checkbox"]) {
-    padding: 6px;
-    font-size: 18px;
-    border: 2px solid grey;
-    border-radius: 3px;
+  padding: 6px;
+  font-size: 18px;
+  border: 2px solid grey;
+  border-radius: 3px;
 }
 
 input:hover,
 input:focus {
-    border-color: var(--dark);
+  border-color: var(--dark);
 }
 
 input[aria-invalid="true"] {
-    border-color: var(--error);
+  border-color: var(--error);
 }
 
 .shake {
-    animation: shake 0.4s;
+  animation: shake 0.4s;
 }
 
 .checkbox {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #message {
-    min-height: 1.4em;
-    color: var(--error);
+  min-height: 1.4em;
+  color: var(--error);
 }
 
 #message.ok {
-    color: var(--dark);
+  color: var(--dark);
 }
 
 /*  Разделитель  */
 .divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: grey;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: grey;
 }
 
 .divider::before,
 .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: grey;
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: grey;
 }
 
 /* Кнопки */
 .btn {
-    display: block;
-    padding: 10px 16px;
-    font: inherit;
-    font-size: 17px;
-    text-align: center;
-    text-decoration: none;
-    color: var(--dark);
-    cursor: pointer;
-    background-color: rgb(240, 240, 240);
-    border: 2px solid var(--dark);
-    border-radius: 8px;
-    transition: background-color 0.25s, color 0.25s;
+  display: block;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 17px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--dark);
+  cursor: pointer;
+  background-color: rgb(240, 240, 240);
+  border: 2px solid var(--dark);
+  border-radius: 8px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .btn:hover {
-    background-color: var(--dark);
-    color: white;
+  background-color: var(--dark);
+  color: white;
 }
 
 .btn:disabled {
-    opacity: 0.7;
-    cursor: wait;
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .btn-main {
-    background-color: var(--dark);
-    color: white;
-    font-weight: bold;
+  background-color: var(--dark);
+  color: white;
+  font-weight: bold;
 }
 
 .btn-main:hover {
-    background-color: black;
+  background-color: black;
 }
 
 /* Подвал */
 .footer {
-    width: 100%;
-    padding: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .btn-audio {
-    padding: 18px 36px;
-    font-size: 22px;
-    font-weight: bold;
+  padding: 18px 36px;
+  font-size: 22px;
+  font-weight: bold;
 }
 
 /* Анимация при успешном входе */
 .falling {
-    position: fixed;
-    width: 150px;
-    z-index: 10;
-    pointer-events: none;
-    animation: fall 1.7s linear forwards;
+  position: fixed;
+  width: 150px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 1.7s linear forwards;
 }
 
 @keyframes fall {
-    to { transform: translateY(180vh) rotate(var(--spin)); }
+  to {
+    transform: translateY(180vh) rotate(var(--spin));
+  }
 }
 
 @keyframes shake {
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
 }
 
 /*  Адаптивность  */
 @media (max-width: 1024px) {
-    .card {
-        width: 45%;
-    }
+  .card {
+    width: 45%;
+  }
 }
 
 @media (max-width: 600px) {
-    .card {
-        width: 100%;
-    }
+  .card {
+    width: 100%;
+  }
 
-    .logo {
-        font-size: 32px;
-    }
+  .logo {
+    font-size: 32px;
+  }
 
-    .footer {
-        flex-direction: column;
-    }
+  .footer {
+    flex-direction: column;
+  }
 }

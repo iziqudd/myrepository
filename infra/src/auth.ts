@@ -2,7 +2,6 @@ import type { Credentials, ValidationError } from "./types";
 
 const VALID_CREDENTIALS: Credentials = { login: "admin", password: "q123123123" };
 
-
 export function validate({ login, password }: Credentials): ValidationError | null {
   if (login.length < 3) {
     return { field: "login", message: "Логин: минимум 3 символа." };

@@ -13,7 +13,6 @@ const LOGIN_STORAGE_KEY = "login";
 const AUDIO_PLAY_TEXT = "Прослушать озвучку сайта";
 const AUDIO_STOP_TEXT = "Остановить озвучку";
 
-
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
   if (!element) {
@@ -39,7 +38,6 @@ const inputByField: Record<FieldName, HTMLInputElement> = {
   password: passInput,
 };
 
-
 const savedLogin = localStorage.getItem(LOGIN_STORAGE_KEY);
 if (savedLogin) {
   loginInput.value = savedLogin;
@@ -58,7 +56,6 @@ function markInvalid(...inputs: HTMLInputElement[]): void {
     setTimeout(() => input.classList.remove("shake"), 400);
   }
 }
-
 
 function startFalling(): void {
   for (let i = 0; i < FALLING_COUNT; i++) {
@@ -120,7 +117,6 @@ form.addEventListener("submit", (event) => {
     }
   }, 1000);
 });
-
 
 const audio = new Audio("/audio.mp3");
 audio.loop = true;
