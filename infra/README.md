@@ -26,4 +26,10 @@ yarn.lock, а версия закреплена в packageManager и подтя�
 - verbatimModuleSyntax и isolatedModules: типы нужно импортировать через import type, это нужно сборщику, который обрабатывает файлы по одному.
 - include: проверяются только src и vite.config.ts (если его ещё нет, это не проблема).
 
-Конфигурация TypeScript. Включён strict и дополнительные флаги (noUncheckedIndexedAccess, exactOptionalPropertyTypes, noUnusedLocals), чтобы ошибки находились до запуска, а не в браузере. Режим модулей ESNext + moduleResolution: bundler выбран потому, что код собирает Vite. noEmit включён, так как JavaScript получается на этапе сборки, а tsc используется только для проверки типов (yarn typecheck). В include указаны только src и конфиг сборщика.
+Включён strict и дополнительные флаги (noUncheckedIndexedAccess, exactOptionalPropertyTypes, noUnusedLocals), чтобы ошибки находились до запуска, а не в браузере. Режим модулей ESNext + moduleResolution: bundler выбран потому, что код собирает Vite. noEmit включён, так как JavaScript получается на этапе сборки, а tsc используется только для проверки типов (yarn typecheck). В include указаны только src и конфиг сборщика.
+
+## ? Почему Vite ?
+Выбран Vite, потому что он запускает дев-сервер мгновенно (браузер загружает нативные ES-модули без предварительной сборки), из коробки работает с TypeScript и почти не требует настройки. 
+
+##  ? Конфиг Линтер ?
+Взяты готовые наборы js/recommended и typescript-eslint/strict, потому что они общеприняты и ловят типичные ошибки. eslint-config-prettier отключает правила форматирования, чтобы линтер и Prettier не спорили, а eqeqeq и prefer-const включены явно: первое исключает неявное приведение типов, второе заставляет использовать const. Из проверки исключены dist и .yarn
